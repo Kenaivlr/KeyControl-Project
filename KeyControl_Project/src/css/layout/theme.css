@@ -1,0 +1,45 @@
+.theme-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .2s;
+}
+
+.theme-btn:hover {
+  transform: scale(1.1);
+}
+
+@media(max-width:768px) {
+
+  .table-card {
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+  }
+
+  table {
+
+    min-width: 850px;
+
+  }
+
+  th,
+  td {
+
+    font-size: 14px;
+
+    padding: 10px;
+
+  }
+
+}

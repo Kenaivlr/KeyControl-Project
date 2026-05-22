@@ -1,0 +1,26 @@
+/* Layout botões */
+@import url('layout/buttons.css');
+
+/* Layout forms */
+@import url('layout/forms.css');
+
+/* Layout header */
+@import url('layout/header.css');
+
+/* Layout modais */
+@import url('layout/modal.css');
+
+/* Layout popup */
+@import url('layout/popup.css');
+
+/* Layout tabela */
+@import url('layout/table.css');
+
+/* Layout tela de login */
+@import url('layout/telaLogin.css');
+
+/* Layout tema da pagina */
+@import url('layout/theme.css');
+
+/* Layout Global */
+@import url('layout/global.css');

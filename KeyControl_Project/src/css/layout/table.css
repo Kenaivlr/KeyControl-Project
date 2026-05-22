@@ -1,0 +1,38 @@
+.table-card {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+table {
+  width: 100%;
+  min-width: 950px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}

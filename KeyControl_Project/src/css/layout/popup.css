@@ -1,0 +1,33 @@
+.card {
+  position: relative;
+}
+
+.popup-box {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #111827;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  min-width: 200px;
+  opacity: 0;
+  visibility: hidden;
+  transition: .2s;
+  z-index: 1000;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+}
+
+.card:hover .popup-box {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-item {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+}
+
+.popup-item:last-child {
+  border-bottom: none;
+}

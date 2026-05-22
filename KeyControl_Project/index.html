@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyControl</title>
+
+  <script type="module" src="src/js/app.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"
+    defer></script>
+  <link rel="stylesheet" href="src/css/style.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>🔑 KeyControl</h1>
+    <div class="menu-container">
+
+      <button class="menu-toggle" id="menuToggle">
+        ☰
+      </button>
+
+      <div class="menu-dropdown" id="menuDropdown">
+
+        <button id="themeToggle" class="menu-item">
+          🌙 Dark Mode
+        </button>
+
+        <button class="menu-item logout-btn" onclick="logout()">
+          🚪 Sair
+        </button>
+
+        <button class="btn" id="generatePdfBtn" onclick="generatePDF()">
+          Gerar PDF
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <section class="login-screen" id="loginScreen">
+
+    <div class="login-card">
+
+      <h2>KeyControl Login</h2>
+
+      <div class="form-group">
+
+        <label>Usuário</label>
+
+        <input type="text" id="loginUsuario">
+
+      </div>
+
+      <div class="form-group">
+
+        <label>Senha</label>
+
+        <input type="password" id="loginSenha">
+
+      </div>
+
+      <button class="btn" onclick="login()">
+        Entrar
+      </button>
+
+    </div>
+
+  </section>
+
+  <main class="container" id="mainContainer">
+
+    <section class="stats-grid">
+
+      <div class="card">
+        <h3>Registros</h3>
+        <p id="totalRegistros">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Em uso</h3>
+        <p id="emUso">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Disponíveis</h3>
+        <p id="disponiveis">0</p>
+        <div class="popup-box" id="availabelPopup"></div>
+      </div>
+
+    </section>
+
+    <section class="form-card">
+
+      <h2>Novo Registro</h2>
+
+      <form id="registroForm">
+
+        <div class="form-group">
+          <label>Setor</label>
+          <select id="setor"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Sala</label>
+          <select id="sala"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Responsável</label>
+          <input type="text" id="responsavel" required>
+        </div>
+
+        <div class="form-group">
+          <label>Turno</label>
+
+          <select id="turno">
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">
+          Salvar Registro
+        </button>
+
+      </form>
+
+    </section>
+
+    <section class="table-card">
+
+      <div class="table-header">
+
+        <h2>Registros</h2>
+
+        <input type="text" id="searchInput" placeholder="Pesquisar responsável...">
+
+      </div>
+      <div class="tableContainer">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Setor</th>
+              <th>Sala</th>
+              <th>Responsável</th>
+              <th>Turno</th>
+              <th>Status</th>
+              <th>Retirada</th>
+              <th>Devolução</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody id="tableBody"></tbody>
+
+        </table>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal-overlay" id="modal">
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h2>Editar Registro</h2>
+
+        <button id="closeModal">
+          ×
+        </button>
+
+      </div>
+
+      <form id="editForm">
+
+        <input type="hidden" id="editId">
+
+        <div class="form-group">
+          <label>Setor</label>
+          <select id="editSetor"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Sala</label>
+          <select id="editSala"></select>
+        </div>
+
+        <div class="form-group">
+          <label>Responsável</label>
+          <input type="text" id="editResponsavel">
+        </div>
+
+        <div class="form-group">
+          <label>Turno</label>
+
+          <select id="editTurno">
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">
+          Atualizar Registro
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL TOKEN -->
+  <div class="modal-overlay" id="tokenModal">
+
+    <div class="modal">
+
+      <h2>Token da Chave</h2>
+
+      <p>
+        Guarde este token para devolver a chave:
+      </p>
+
+      <h1 id="tokenText"></h1>
+
+      <button class="btn" onclick="closeTokenModal()">
+        Fechar
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- MODAL DEVOLUÇÃO -->
+  <div class="modal-overlay" id="returnModal">
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h2>Devolver Chave</h2>
+
+        <button onclick="closeReturnModal()">
+          ×
+        </button>
+
+      </div>
+
+      <div class="form-group">
+
+        <label>
+          Digite o token
+        </label>
+
+        <input type="text" id="returnTokenInput" placeholder="LT-12345">
+
+      </div>
+
+      <button class="btn" onclick="confirmDevolucao()">
+        Confirmar Devolução
+      </button>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
